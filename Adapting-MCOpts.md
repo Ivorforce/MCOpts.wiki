@@ -26,8 +26,12 @@ Look through MCE ('Expect Minecraft') and NaP ('Expect Native') for other shortc
 
 # getUsage() -> expect()
 
-Let your command inherit from either CommandExpecting, SimpleCommand (or implement Expecting and override getTabCompletions to call Expecting.super). Delete getTabCompletions and getUsage - those are auto-generated now.
-You might want to add description() calls after each next / to call to describe the parameters.
+Let your command inherit from either CommandExpecting, SimpleCommand (or implement Expecting and override getTabCompletions to call Expecting.super). 
+
+Override expect() by extracting everything except the final get() call from getTabCompletions.
+
+You can now delete getTabCompletions and getUsage - those will call expect() from the superclass.
+You might want to add description() calls after each expect call to describe the parameters further.
 
 # String[] args -> Parameters
 
