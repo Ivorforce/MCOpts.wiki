@@ -1,0 +1,49 @@
+# getTabCompletions -> Expect
+
+Navigate to your getTabCompletions method.
+
+It usually looks somewhat like this:
+
+    return args.length == 1 ? getListOfStringsMatchingLastWord(args, server.getOnlinePlayerNames()) 
+        : (args.length > 1 && args.length <= 4 ? getTabCompletionCoordinate(args, 1, targetPos) 
+        : Collections.<String>emptyList());
+
+Insert instead:
+
+    return Parameters.expect()
+        .next(...)
+        .next(...)
+        [...]
+        .get(server, sender, args, pos);
+
+Change your calls like so:
+
+    getListOfStringsMatchingLastWord(collection) -> .next(collection)
+    getListOfStringsMatchingLastWord(a, b, c) -> .any(a, b, c)
+    getTabCompletionCoordinate() -> .to(MCE::xyz)
+
+Look through MCE ('Expect Minecraft') and NaP ('Expect Native') for other shortcuts.
+
+# getUsage() -> expect()
+
+Let your command inherit from either CommandExpecting, SimpleCommand (or implement Expecting and override getTabCompletions to call Expecting.super). Delete getTabCompletions and getUsage - those are auto-generated now.
+You might want to add description() calls after each next / to call to describe the parameters.
+
+# String[] args -> Parameters
+
+Navigate to your execute() methods. At the start, insert 
+
+    Parameters parameter = Parameters.of(args, null);
+
+Then, change your argument accesses like so:
+
+    args.length > i ? args[i] : "Default Value" -> parameters.get(i).optional().orElse("Default Value")
+    args[i] -> parameters.get(i).require()
+    if (args.length < 3) throw new WrongUsageException() -> // Just delete these
+
+    SomeObject object = SomeRegistry.get(args[i]); 
+        if (object == null) throw new WrongUsageException() -> parameters.get(i).map(SomeRegistry::get).require();
+
+    parseBlockPos(sender, args, i, center) -> parameters.get(i).to(MCP.pos(sender.getPosition(), center).require();
+
+Look through MCP ('Parameters Minecraft') for other shortcuts.
