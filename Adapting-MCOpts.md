@@ -47,3 +47,9 @@ Then, change your argument accesses like so:
     parseBlockPos(sender, args, i, center) -> parameters.get(i).to(MCP.pos(sender.getPosition(), center).require();
 
 Look through MCP ('Parameters Minecraft') for other shortcuts.
+
+# Ordered Parameters to Named Parameters
+
+If you are in any sort of similar situation to where I was, you will already have commands where the order of the parameters annoys you.
+
+If you have already adapted the previous steps, all you need to change now is change parameters.get(index) calls to parameters.get("name"), and your expect.next() calls to expect.named("name").next() (or any()/to() calls). 
