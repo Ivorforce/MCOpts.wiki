@@ -37,7 +37,8 @@ You might want to add description() calls after each expect call to describe the
 
 Navigate to your execute() methods. At the start, insert 
 
-    Parameters parameter = Parameters.of(args, null);
+    Parameters parameter = Parameters.of(args, expect()::declare);
+    // Note:: It's possible not to use expect() to declare your flags and aliases, but it saves you time.
 
 Then, change your argument accesses like so:
 
