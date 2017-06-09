@@ -48,7 +48,7 @@ Then, change your argument accesses like so:
 
 Look through MCP ('Parameters Minecraft') for other shortcuts.
 
-# Ordered Parameters to Named Parameters
+# Ordered Parameters -> Named Parameters
 
 If you are in any sort of similar situation to where I was, you will already have commands where the order of the parameters annoys you.
 
